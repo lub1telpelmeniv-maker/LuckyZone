@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LuckyZone — Neon Lounge</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="table-neon-glass">
+  <header class="top-bar">
+    <div class="logo">LUCKY<span>ZONE</span></div>
+    <div class="balance-box">💎 <span id="balanceVal">1000</span></div>
+  </header>
+
+  <main id="screen-home" class="screen active">
+    <div class="hero-card">
+      <h1>Вітаємо у LuckyZone</h1>
+      <p>Розважальний неоновий клуб. Без реальних грошей.</p>
+      <div class="main-actions">
+        <button class="btn-neon primary" onclick="openMode('ai')">🤖 Грати з AI</button>
+        <button class="btn-neon secondary" onclick="openMode('friend')">👥 Грати з другом</button>
+      </div>
+    </div>
+
+    <div class="menu-grid">
+      <button class="tile" onclick="showScreen('games')">🎮<span>Мініігри (13)</span></button>
+      <button class="tile" onclick="showScreen('table')">🎨<span>Стіл і неон</span></button>
+      <button class="tile" onclick="showScreen('shop')">🛍️<span>Магазин</span></button>
+      <button class="tile" onclick="showScreen('stats')">🏆<span>Рекорди</span></button>
+      <button class="tile" onclick="showScreen('settings')">⚙️<span>Налаштування</span></button>
+    </div>
+  </main>
+
+  <main id="screen-table" class="screen">
+    <h2>Оформлення столу</h2>
+    <div class="presets">
+      <button onclick="setTableStyle('dark-wood')">🪵 Dark Wood</button>
+      <button onclick="setTableStyle('black-metal')">⚙️ Black Metal</button>
+      <button onclick="setTableStyle('crimson')">🍷 Crimson</button>
+      <button onclick="setTableStyle('neon-glass')">🔮 Neon Glass</button>
+    </div>
+    <div class="color-panel">
+      <label>Неоновий акцент: <input type="color" id="neonPicker" value="#a855f7" oninput="previewNeon(this.value)"></label>
+      <label>Яскравість: <input type="range" id="brightRange" min="60" max="130" value="100" oninput="previewBright(this.value)"></label>
+      <button class="btn-neon primary" onclick="saveTheme()">💾 Зберегти</button>
+    </div>
+    <button class="btn-back" onclick="showScreen('home')">← Назад у меню</button>
+  </main>
+
+  <main id="screen-games" class="screen">
+    <h2>Обери мінігру</h2>
+    <div id="gamesList" class="games-grid"></div>
+    <button class="btn-back" onclick="showScreen('home')">← Назад у меню</button>
+  </main>
+
+  <main id="screen-play" class="screen">
+    <div id="gameStage"></div>
+    <button class="btn-back" onclick="showScreen('games')">← До списку ігор</button>
+  </main>
+
+  <main id="screen-online" class="screen"></main>
+  <main id="screen-shop" class="screen"></main>
+  <main id="screen-stats" class="screen"></main>
+  <main id="screen-settings" class="screen"></main>
+
+  <script src="app.js"></script>
+  <script src="games.js"></script>
+</body>
+  </html>
+  
