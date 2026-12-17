@@ -1,0 +1,86 @@
+:root {
+  --neon: #a855f7;
+  --game-neon: var(--neon);
+  --bg-table: radial-gradient(circle at top, #1e1035, #070510);
+  --bright: 100%;
+}
+
+/* 4 текстури столів */
+body.table-dark-wood { --bg-table: linear-gradient(145deg, #2b1810, #120906); }
+body.table-black-metal { --bg-table: repeating-linear-gradient(45deg, #141619 0px, #141619 4px, #0b0c0e 4px, #0b0c0e 8px); }
+body.table-crimson { --bg-table: radial-gradient(circle at center, #3b0d18, #120408); }
+body.table-neon-glass { --bg-table: radial-gradient(circle at top, #1e1035, #070510); }
+
+/* Індивідуальний неоновий стиль для кожної гри */
+.theme-roulette { --game-neon: #10b981; }
+.theme-coin { --game-neon: #f59e0b; }
+.theme-dice { --game-neon: #3b82f6; }
+.theme-wheel { --game-neon: #ec4899; }
+.theme-boxes { --game-neon: #8b5cf6; }
+.theme-guess { --game-neon: #06b6d4; }
+.theme-rps { --game-neon: #f97316; }
+.theme-hilow { --game-neon: #14b8a6; }
+.theme-ball { --game-neon: #c084fc; }
+.theme-twodice { --game-neon: #6366f1; }
+.theme-color { --game-neon: #e11d48; }
+.theme-reaction { --game-neon: #eab308; }
+.theme-lastround { --game-neon: #ff2a6d; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+body {
+  background: var(--bg-table);
+  color: #fff;
+  min-height: 100vh;
+  filter: brightness(var(--bright));
+  padding-bottom: 30px;
+}
+
+.top-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 18px; background: rgba(0,0,0,0.45);
+  border-bottom: 1px solid var(--neon);
+  box-shadow: 0 0 15px color-mix(in srgb, var(--neon) 40%, transparent);
+}
+.logo { font-weight: 900; font-size: 1.3rem; letter-spacing: 1px; }
+.logo span { color: var(--neon); text-shadow: 0 0 10px var(--neon); }
+.balance-box {
+  background: rgba(255,255,255,0.08); padding: 6px 14px;
+  border-radius: 20px; border: 1px solid var(--neon); font-weight: 700;
+}
+
+.screen { display: none; padding: 16px; max-width: 520px; margin: 0 auto; animation: fadeIn 0.25s ease; }
+.screen.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+.hero-card, .game-arena {
+  background: rgba(15, 18, 30, 0.78); backdrop-filter: blur(10px);
+  border: 1.5px solid var(--game-neon);
+  border-radius: 18px; padding: 20px; text-align: center;
+  box-shadow: 0 0 22px color-mix(in srgb, var(--game-neon) 35%, transparent);
+  margin-bottom: 16px;
+}
+
+.main-actions { display: grid; gap: 10px; margin-top: 16px; }
+.btn-neon {
+  padding: 14px; border-radius: 12px; border: 1.5px solid var(--game-neon);
+  background: color-mix(in srgb, var(--game-neon) 20%, #0b0e17);
+  color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--game-neon) 45%, transparent);
+  transition: transform 0.12s;
+}
+.btn-neon:active { transform: scale(0.96); }
+
+.menu-grid, .games-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+.tile {
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 14px; padding: 16px 10px; color: #fff; font-size: 1.5rem;
+  display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer;
+}
+.tile span { font-size: 0.85rem; font-weight: 600; }
+
+.presets { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+.presets button, .btn-back {
+  padding: 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(0,0,0,0.5); color: #fff; font-weight: 600; cursor: pointer; width: 100%; margin-top: 10px;
+}
+.color-panel { display: flex; flex-direction: column; gap: 12px; background: rgba(0,0,0,0.4); padding: 14px; border-radius: 12px; }
