@@ -73,9 +73,7 @@ function launchGame(id) {
     ${new Array(50, 100, 250, 500).map(v => `<button id="bet-${v}" class="bet-btn" onclick="setBet(${v})" style="padding:6px 8px;border-radius:8px;background:rgba(0,0,0,0.5);color:#fff;font-size:0.82rem;border:1.5px solid ${window.curBet===v?'var(--game-neon)':'rgba(255,255,255,0.2)'}">${v}💎 x${getBetBonus(v)}</button>`).join('')}
   </div>`;
   
-  const betBar = `<div style="display:flex;gap:6px;justify-content:center;margin-bottom:14px">
-    ${new Array(50, 100, 250, 500).map(v => `<button id="bet-${v}" class="bet-btn" onclick="setBet(${v})" style="padding:6px 10px;border-radius:8px;background:rgba(0,0,0,0.5);color:#fff;border:1.5px solid ${window.curBet===v?'var(--game-neon)':'rgba(255,255,255,0.2)'}">${v} 💎</button>`).join('')}
-  </div>`;
+  
   
   if (id === 'lastround') return startLastRound(stage);
   if (id === 'roulette') stage.innerHTML = `<h2>🎡 Неонова Рулетка</h2><div class="presets"><button onclick="playRoul('Червоний')">🔴 Червоний</button><button onclick="playRoul('Чорний')">⚫ Чорний</button></div><div id="resBox"></div>`;
