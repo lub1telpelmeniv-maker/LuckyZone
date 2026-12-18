@@ -93,11 +93,17 @@ function launchGame(id) {
     if (id !== 'lastround') stage.innerHTML = betBar + stage.innerHTML;
   
                  }
-function playRoul(c) { const r = Math.random() < 0.48 ? 'Червоний' : 'Чорний', w = c === r; recordResult('roulette', w, 120); setRes(`Випало: <b>${r}</b>. ${w ? '+120 💎' : 'Спробуй ще!'}`, w); }
-function playCoin(c) { const r = Math.random() < 0.5 ? 'Орел' : 'Решка', w = c === r; recordResult('coin', w, 100); setRes(`Монета: <b>${r}</b>! ${w ? '+100 💎' : 'Програш'}`, w); }
-function playDice() { const p = Math.ceil(Math.random()*6), a = Math.ceil(Math.random()*6), w = p > a; recordResult('dice', w, 100); setRes(`Ти: <b>${p}</b> | AI: <b>${a}</b>`, w); }
-function playWheel() { const pr = new Array(50, 150, 300, 0, 500), p = pr[Math.floor(Math.random()*pr.length)]; recordResult('wheel', p > 0, p); setRes(p > 0 ? `🎉 Виграш <b>+${p} 💎</b>!` : 'Пустий сектор 😅', p > 0); }
-function playBox() { const pr = new Array(200, 0, 350), p = pr[Math.floor(Math.random()*3)]; recordResult('boxes', p > 0, p); setRes(p > 0 ? `🎁 У коробці <b>+${p} 💎</b>!` : 'Коробка порожня!', p > 0); }
+function animRun(icon, cls, fn) {
+  sfx.click();
+  document.getElementById('resBox').innerHTML = `<div class="${cls}">${icon}</div>`;
+  setTimeout(fn, 850);
+}
+function playRoul(c) { animRun('🎡', 'anim-spin', () => { const r = Math.random() < 0.48 ? 'Червоний' : 'Чорний', w = c === r; recordResult('roulette', w, 120); setRes(`Випало: <b>${r}</b>. ${w ? 'Виграш! 💎' : 'Спробуй ще!'}`, w); }); }
+function playCoin(c) { animRun('🪙', 'anim-flip', () => { const r = Math.random() < 0.5 ? 'Орел' : 'Решка', w = c === r; recordResult('coin', w, 100); setRes(`Монета: <b>${r}</b>! ${w ? 'Перемога! 💎' : 'Програш'}`, w); }); }
+function playDice() { animRun('🎲', 'anim-spin', () => { const p = Math.ceil(Math.random()*6), a = Math.ceil(Math.random()*6), w = p > a; recordResult('dice', w, 100); setRes(`Ти: <b>${p}</b> | AI: <b>${a}</b>`, w); }); }
+function playWheel() { animRun('🎯', 'anim-spin', () => { const pr = new Array(50, 150, 300, 0, 500), p = pr[Math.floor(Math.random()*pr.length)]; recordResult('wheel', p > 0, p); setRes(p > 0 ? `🎉 Сектор: <b>+${p} 💎</b>!` : 'Пустий сектор 😅', p > 0); }); }
+function playBox() { animRun('🎁', 'anim-shake', () => { const pr = new Array(200, 0, 350), p = pr[Math.floor(Math.random()*3)]; recordResult('boxes', p > 0, p); setRes(p > 0 ? `🎁 У коробці приз! 💎` : 'Коробка порожня!', p > 0); }); }
+
 
 function playGuess(n) { const s = Math.ceil(Math.random()*5), w = n === s; recordResult('guess', w, 250); setRes(`Загадано: <b>${s}</b>. ${w ? '+250 💎!' : 'Не вгадав'}`, w); }
 function playRPS(p) { const o = ['🪨','✂️','📄'], a = o[Math.floor(Math.random()*3)], w = (p==='🪨'&&a==='✂️')||(p==='✂️'&&a==='📄')||(p==='📄'&&a==='🪨'); recordResult('rps', w, 110); setRes(`Ти ${p} проти ${a}`, w); }
