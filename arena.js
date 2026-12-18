@@ -26,13 +26,21 @@ function setBet(val) {
   if (active) active.style.borderColor = 'var(--game-neon)';
 }
 
+function getBetBonus(stake) {
+  if (stake >= 500) return 2.0;
+  if (stake >= 250) return 1.5;
+  if (stake >= 100) return 1.2;
+  return 1.0;
+}
+
 function recordResult(id, win, basePts = 100) {
   const mult = basePts / 100;
   const stake = Math.min(window.curBet, Math.max(50, STATE.balance));
+  const riskBonus = getBetBonus(stake);
   STATE.stats.games++;
   if (!STATE.stats.playedGames.includes(id)) STATE.stats.playedGames.push(id);
   if (win) {
-    const prize = Math.round(stake * mult);
+    const prize = Math.round(stake * mult * riskBonus);
     STATE.stats.wins++; STATE.balance += prize; sfx.win();
     if (STATE.aiLevel === 'hard') STATE.stats.beatHardAI = true;
   } else {
@@ -41,6 +49,7 @@ function recordResult(id, win, basePts = 100) {
   if (STATE.balance < 50) { STATE.balance += 200; alert('🎁 Бонус підтримки клубу: +200 💎!'); }
   saveState();
 }
+
 
 function aiComment(win) {
   const p = {
