@@ -17,18 +17,31 @@ const GAMES = [
 document.getElementById('gamesList').innerHTML = GAMES.map(g =>
   `<button class="tile ${g.theme}" style="border-color:var(--game-neon)" onclick="launchGame('${g.id}')">${g.icon}<span>${g.name}</span></button>`
 ).join('');
+window.curBet = 100;
+function setBet(val) {
+  sfx.click();
+  window.curBet = val === 'all' ? Math.max(50, STATE.balance) : val;
+  document.querySelectorAll('.bet-btn').forEach(b => b.style.borderColor = 'rgba(255,255,255,0.2)');
+  const active = document.getElementById('bet-' + val);
+  if (active) active.style.borderColor = 'var(--game-neon)';
+}
 
-function recordResult(id, win, pts = 100) {
+function recordResult(id, win, basePts = 100) {
+  const mult = basePts / 100;
+  const stake = Math.min(window.curBet, Math.max(50, STATE.balance));
   STATE.stats.games++;
   if (!STATE.stats.playedGames.includes(id)) STATE.stats.playedGames.push(id);
   if (win) {
-    STATE.stats.wins++; STATE.balance += pts; sfx.win();
+    const prize = Math.round(stake * mult);
+    STATE.stats.wins++; STATE.balance += prize; sfx.win();
     if (STATE.aiLevel === 'hard') STATE.stats.beatHardAI = true;
   } else {
-    STATE.balance = Math.max(0, STATE.balance - 50); sfx.lose();
+    STATE.balance = Math.max(0, STATE.balance - stake); sfx.lose();
   }
+  if (STATE.balance < 50) { STATE.balance += 200; alert('🎁 Бонус підтримки клубу: +200 💎!'); }
   saveState();
 }
+
 function aiComment(win) {
   const p = {
     easy: win ? ['Ой, ти переміг! 😅', 'Крутий хід!'] : ['Ура, мені пощастило! 🎉', 'Спробуй ще!'],
