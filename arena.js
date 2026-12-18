@@ -65,8 +65,9 @@ function launchGame(id) {
 function playRoul(c) { const r = Math.random() < 0.48 ? 'Червоний' : 'Чорний', w = c === r; recordResult('roulette', w, 120); setRes(`Випало: <b>${r}</b>. ${w ? '+120 💎' : 'Спробуй ще!'}`, w); }
 function playCoin(c) { const r = Math.random() < 0.5 ? 'Орел' : 'Решка', w = c === r; recordResult('coin', w, 100); setRes(`Монета: <b>${r}</b>! ${w ? '+100 💎' : 'Програш'}`, w); }
 function playDice() { const p = Math.ceil(Math.random()*6), a = Math.ceil(Math.random()*6), w = p > a; recordResult('dice', w, 100); setRes(`Ти: <b>${p}</b> | AI: <b>${a}</b>`, w); }
-function playWheel() { const pr =, p = pr[Math.floor(Math.random()*pr.length)]; recordResult('wheel', p > 0, p); setRes(p > 0 ? `🎉 Виграш <b>+${p} 💎</b>!` : 'Пустий сектор 😅', p > 0); }
-function playBox() { const pr =, p = pr[Math.floor(Math.random()*3)]; recordResult('boxes', p > 0, p); setRes(p > 0 ? `🎁 У коробці <b>+${p} 💎</b>!` : 'Коробка порожня!', p > 0); }
+function playWheel() { const pr = new Array(50, 150, 300, 0, 500), p = pr[Math.floor(Math.random()*pr.length)]; recordResult('wheel', p > 0, p); setRes(p > 0 ? `🎉 Виграш <b>+${p} 💎</b>!` : 'Пустий сектор 😅', p > 0); }
+function playBox() { const pr = new Array(200, 0, 350), p = pr[Math.floor(Math.random()*3)]; recordResult('boxes', p > 0, p); setRes(p > 0 ? `🎁 У коробці <b>+${p} 💎</b>!` : 'Коробка порожня!', p > 0); }
+
 function playGuess(n) { const s = Math.ceil(Math.random()*5), w = n === s; recordResult('guess', w, 250); setRes(`Загадано: <b>${s}</b>. ${w ? '+250 💎!' : 'Не вгадав'}`, w); }
 function playRPS(p) { const o = ['🪨','✂️','📄'], a = o[Math.floor(Math.random()*3)], w = (p==='🪨'&&a==='✂️')||(p==='✂️'&&a==='📄')||(p==='📄'&&a==='🪨'); recordResult('rps', w, 110); setRes(`Ти ${p} проти ${a}`, w); }
 function playHiLow(hi) { const n = Math.ceil(Math.random()*10), w = hi ? (n >= window.curHi) : (n <= window.curHi); window.curHi = n; document.getElementById('hiNum').textContent = n; recordResult('hilow', w, 100); setRes(`Число: <b>${n}</b>. ${w ? 'Вірно!' : 'Помилка'}`, w); }
@@ -79,4 +80,90 @@ function startReact() {
     b.onclick = () => { const ms = Date.now() - t0, w = ms < 450; recordResult('reaction', w, 150); setRes(`Час: <b>${ms} мс</b> (${w ? '+150 💎' : 'Повільно'})`, w); b.onclick = startReact; b.textContent = 'Ще раз'; };
   }, 1200 + Math.random()*2000);
                                                                                                               }
-      
+function startLastRound(stage) {
+  let pHP = 3, aiHP = 3;
+  const tokens = new Array('⚡ +150 Очок', '🛡️ Енерго-щит (+1 HP)', '💥 Перевантаження (-1 HP)', '💎 Джекпот +300', '⚡ +100 Очок', '💥 Збій (-1 HP)');
+  function renderLR(msg = 'Обери таємний жетон на столі!') {
+    const sh = tokens.slice().sort(() => Math.random() - 0.5);
+    stage.innerHTML = `<h2>⚡ LAST ROUND</h2>
+      <div style="display:flex;justify-content:space-between;margin:10px 0;padding:8px;background:rgba(0,0,0,0.4);border-radius:10px">
+        <span>🤖 AI: <b>${'❤️'.repeat(aiHP)}</b></span>
+        <span>${STATE.activeBadge} Ти: <b>${'❤️'.repeat(pHP)}</b></span>
+      </div>
+      <p style="min-height:42px;margin:10px 0;color:#ff85a2;font-weight:600">${msg}</p>
+      <div class="presets" style="grid-template-columns:repeat(3,1fr)">
+        ${sh.map(t => `<button style="height:64px;font-size:1.3rem" onclick="pickToken('${t}')">💠</button>`).join('')}
+      </div>`;
+  }
+  window.pickToken = (tok) => {
+    sfx.click();
+    let log = `Ти відкрив: <b>${tok}</b>. `;
+    if (tok.includes('-1 HP')) pHP--;
+    if (tok.includes('+1 HP') && pHP < 4) pHP++;
+    if (tok.includes('+150')) STATE.balance += 150;
+    if (tok.includes('+300')) STATE.balance += 300;
+    if (tok.includes('+100')) STATE.balance += 100;
+    if (pHP <= 0) { recordResult('lastround', false, 200); return stage.innerHTML = `<h2>💔 Енергія вичерпана!</h2><p>AI переміг у LAST ROUND.</p><button class="btn-neon" onclick="launchGame('lastround')">Реванш</button>`; }
+
+    const aiTok = tokens[Math.floor(Math.random() * tokens.length)];
+    log += `<br>AI обрав: <b>${aiTok}</b>.`;
+    if (aiTok.includes('-1 HP')) aiHP--;
+    if (aiTok.includes('+1 HP') && aiHP < 4) aiHP++;
+    if (aiHP <= 0) { recordResult('lastround', true, 400); return stage.innerHTML = `<h2>🏆 ПЕРЕМОГА У LAST ROUND!</h2><p>Ти виграв дуель (+400 💎)!</p><button class="btn-neon" onclick="launchGame('lastround')">Грати ще</button>`; }
+    saveState(); renderLR(log);
+  };
+  renderLR();
+}
+
+function renderFriendLobby() {
+  document.getElementById('screen-online').innerHTML = `<div class="hero-card"><h2>👥 Гра з другом</h2>
+    <button class="btn-neon" onclick="createRoom()">➕ Створити кімнату</button>
+    <div style="margin:14px 0;display:flex;gap:8px">
+      <input id="joinCodeInput" maxlength="6" placeholder="ID (6 символів)" style="flex:1;padding:12px;border-radius:10px;border:1px solid var(--neon);background:#0b0e17;color:#fff;text-transform:uppercase;text-align:center;font-weight:700">
+      <button class="btn-neon" onclick="joinRoom()">Увійти</button>
+    </div></div><button class="btn-back" onclick="showScreen('home')">← Назад</button>`;
+}
+
+let roomPoll = null;
+function createRoom() { enterRoom(Math.random().toString(36).substring(2, 8).toUpperCase(), true); }
+function joinRoom() {
+  const c = document.getElementById('joinCodeInput').value.trim().toUpperCase();
+  if (c.length !== 6) return alert('Введи 6 символів ID!');
+  enterRoom(c, false);
+}
+function enterRoom(code, isHost) {
+  const topic = 'luckyzone_room_' + code, me = isHost ? 'P1' : 'P2';
+  let rMe = false, rPeer = false, joined = !isHost;
+  const send = (d) => fetch('https://ntfy.sh' + topic, { method: 'POST', body: JSON.stringify({ s: me, ...d }) });
+  if (!isHost) send({ t: 'join' });
+
+  const draw = () => {
+    document.getElementById('screen-online').innerHTML = `<div class="hero-card"><h2>🔑 Кімната: <span style="color:var(--neon)">${code}</span></h2>
+      <button class="btn-neon" onclick="navigator.clipboard.writeText('${code}');alert('ID ${code} скопійовано!')">📋 Скопіювати ID</button>
+      <p style="margin:12px 0"><b>${joined ? '🟢 Обидва гравці в кімнаті!' : '⏳ Очікуємо друга...'}</b></p>
+      <p>Ти: ${rMe ? '✅ Готовий' : '⏳ Ні'} | Друг: ${rPeer ? '✅ Готовий' : '⏳ Ні'}</p>
+      <button class="btn-neon" style="margin-top:12px" onclick="togR()">${rMe ? 'Скасувати' : '✅ Готовий!'}</button>
+      </div><button class="btn-back" onclick="leaveR()">🚪 Вийти</button>`;
+  };
+  window.togR = () => { rMe = !rMe; send({ t: 'ready', v: rMe }); draw(); chk(); };
+  window.leaveR = () => { send({ t: 'leave' }); clearInterval(roomPoll); showScreen('home'); };
+  const chk = () => { if (rMe && rPeer) { clearInterval(roomPoll); STATE.stats.beatFriend = true; saveState(); launchGame('lastround'); } };
+
+  let ts = Math.floor(Date.now() / 1000) - 2;
+  roomPoll = setInterval(async () => {
+    try {
+      const res = await fetch(`https://ntfy.sh{topic}/json?poll=1&since=${ts}`);
+      (await res.text()).trim().split('\n').forEach(l => {
+        if (!l) return;
+        const ev = JSON.parse(l); if (ev.time) ts = ev.time + 1; if (!ev.message) return;
+        const m = JSON.parse(ev.message); if (m.s === me) return;
+        if (m.t === 'join') { joined = true; send({ t: 'here', v: rMe }); draw(); }
+        if (m.t === 'here') { joined = true; rPeer = m.v; draw(); }
+        if (m.t === 'ready') { joined = true; rPeer = m.v; draw(); chk(); }
+        if (m.t === 'leave') { alert('Друг вийшов із кімнати!'); clearInterval(roomPoll); showScreen('home'); }
+      });
+    } catch (e) {}
+  }, 2000);
+  draw();
+  }
+            
