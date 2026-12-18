@@ -60,7 +60,10 @@ function launchGame(id) {
   const stage = document.getElementById('gameStage');
   stage.className = 'game-arena ' + g.theme;
   showScreen('play');
-
+  const betBar = `<div style="display:flex;gap:6px;justify-content:center;margin-bottom:14px">
+    ${new Array(50, 100, 250, 500).map(v => `<button id="bet-${v}" class="bet-btn" onclick="setBet(${v})" style="padding:6px 10px;border-radius:8px;background:rgba(0,0,0,0.5);color:#fff;border:1.5px solid ${window.curBet===v?'var(--game-neon)':'rgba(255,255,255,0.2)'}">${v} 💎</button>`).join('')}
+  </div>`;
+  
   if (id === 'lastround') return startLastRound(stage);
   if (id === 'roulette') stage.innerHTML = `<h2>🎡 Неонова Рулетка</h2><div class="presets"><button onclick="playRoul('Червоний')">🔴 Червоний</button><button onclick="playRoul('Чорний')">⚫ Чорний</button></div><div id="resBox"></div>`;
   if (id === 'coin') stage.innerHTML = `<h2>🪙 Неонова Монетка</h2><div class="presets"><button onclick="playCoin('Орел')">🦅 Орел</button><button onclick="playCoin('Решка')">👑 Решка</button></div><div id="resBox"></div>`;
@@ -74,6 +77,8 @@ function launchGame(id) {
   if (id === 'twodice') stage.innerHTML = `<h2>🎲🎲 Два кубики</h2><button class="btn-neon" onclick="playTwoDice()">Кинути пару</button><div id="resBox"></div>`;
   if (id === 'color') stage.innerHTML = `<h2>🎨 Вибір кольору</h2><div class="presets"><button onclick="playColor('Синій')">🔵 Синій</button><button onclick="playColor('Рожевий')">🌸 Рожевий</button><button onclick="playColor('Зелений')">🟢 Зелений</button></div><div id="resBox"></div>`;
   if (id === 'reaction') stage.innerHTML = `<h2>⏱️ Реакція</h2><button id="reactBtn" class="btn-neon" onclick="startReact()">Старт</button><div id="resBox"></div>`;
+    if (id !== 'lastround') stage.innerHTML = betBar + stage.innerHTML;
+  
                  }
 function playRoul(c) { const r = Math.random() < 0.48 ? 'Червоний' : 'Чорний', w = c === r; recordResult('roulette', w, 120); setRes(`Випало: <b>${r}</b>. ${w ? '+120 💎' : 'Спробуй ще!'}`, w); }
 function playCoin(c) { const r = Math.random() < 0.5 ? 'Орел' : 'Решка', w = c === r; recordResult('coin', w, 100); setRes(`Монета: <b>${r}</b>! ${w ? '+100 💎' : 'Програш'}`, w); }
