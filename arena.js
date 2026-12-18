@@ -62,3 +62,21 @@ function launchGame(id) {
   if (id === 'color') stage.innerHTML = `<h2>🎨 Вибір кольору</h2><div class="presets"><button onclick="playColor('Синій')">🔵 Синій</button><button onclick="playColor('Рожевий')">🌸 Рожевий</button><button onclick="playColor('Зелений')">🟢 Зелений</button></div><div id="resBox"></div>`;
   if (id === 'reaction') stage.innerHTML = `<h2>⏱️ Реакція</h2><button id="reactBtn" class="btn-neon" onclick="startReact()">Старт</button><div id="resBox"></div>`;
                  }
+function playRoul(c) { const r = Math.random() < 0.48 ? 'Червоний' : 'Чорний', w = c === r; recordResult('roulette', w, 120); setRes(`Випало: <b>${r}</b>. ${w ? '+120 💎' : 'Спробуй ще!'}`, w); }
+function playCoin(c) { const r = Math.random() < 0.5 ? 'Орел' : 'Решка', w = c === r; recordResult('coin', w, 100); setRes(`Монета: <b>${r}</b>! ${w ? '+100 💎' : 'Програш'}`, w); }
+function playDice() { const p = Math.ceil(Math.random()*6), a = Math.ceil(Math.random()*6), w = p > a; recordResult('dice', w, 100); setRes(`Ти: <b>${p}</b> | AI: <b>${a}</b>`, w); }
+function playWheel() { const pr =, p = pr[Math.floor(Math.random()*pr.length)]; recordResult('wheel', p > 0, p); setRes(p > 0 ? `🎉 Виграш <b>+${p} 💎</b>!` : 'Пустий сектор 😅', p > 0); }
+function playBox() { const pr =, p = pr[Math.floor(Math.random()*3)]; recordResult('boxes', p > 0, p); setRes(p > 0 ? `🎁 У коробці <b>+${p} 💎</b>!` : 'Коробка порожня!', p > 0); }
+function playGuess(n) { const s = Math.ceil(Math.random()*5), w = n === s; recordResult('guess', w, 250); setRes(`Загадано: <b>${s}</b>. ${w ? '+250 💎!' : 'Не вгадав'}`, w); }
+function playRPS(p) { const o = ['🪨','✂️','📄'], a = o[Math.floor(Math.random()*3)], w = (p==='🪨'&&a==='✂️')||(p==='✂️'&&a==='📄')||(p==='📄'&&a==='🪨'); recordResult('rps', w, 110); setRes(`Ти ${p} проти ${a}`, w); }
+function playHiLow(hi) { const n = Math.ceil(Math.random()*10), w = hi ? (n >= window.curHi) : (n <= window.curHi); window.curHi = n; document.getElementById('hiNum').textContent = n; recordResult('hilow', w, 100); setRes(`Число: <b>${n}</b>. ${w ? 'Вірно!' : 'Помилка'}`, w); }
+function playBall() { const a = ['Так, без сумніву! ✨', 'Зірки кажуть ТАК 🔮', 'Спробуй пізніше ⏳', 'Удача поруч! 🍀']; recordResult('ball', true, 30); setRes(`<b>${a[Math.floor(Math.random()*a.length)]}</b> (+30 💎)`, true); }
+function playTwoDice() { const p = Math.ceil(Math.random()*6)+Math.ceil(Math.random()*6), a = Math.ceil(Math.random()*6)+Math.ceil(Math.random()*6), w = p > a; recordResult('twodice', w, 130); setRes(`Ти: <b>${p}</b> | AI: <b>${a}</b>`, w); }
+function playColor(c) { const cols = ['Синій','Рожевий','Зелений'], r = cols[Math.floor(Math.random()*3)], w = c === r; recordResult('color', w, 150); setRes(`Випав: <b>${r}</b>!`, w); }
+function startReact() {
+  const b = document.getElementById('reactBtn'); b.textContent = 'Чекай зелений...'; b.style.background = '#333';
+  setTimeout(() => { const t0 = Date.now(); b.textContent = 'ТИСНИ ЗАРАЗ!'; b.style.background = '#10b981';
+    b.onclick = () => { const ms = Date.now() - t0, w = ms < 450; recordResult('reaction', w, 150); setRes(`Час: <b>${ms} мс</b> (${w ? '+150 💎' : 'Повільно'})`, w); b.onclick = startReact; b.textContent = 'Ще раз'; };
+  }, 1200 + Math.random()*2000);
+                                                                                                              }
+      
