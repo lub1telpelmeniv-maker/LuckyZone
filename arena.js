@@ -64,8 +64,7 @@ function setRes(txt, win) {
   document.getElementById('resBox').innerHTML = `<div class="anim-pop"><p style="margin-top:12px">${txt}</p><small style="opacity:0.8">AI: «${aiComment(win)}»</small></div>`;
 }
 
-  document.getElementById('resBox').innerHTML = `<p style="margin-top:12px">${txt}</p><small style="opacity:0.8">AI: «${aiComment(win)}»</small>`;
-}
+
 
 function launchGame(id) {
   const g = GAMES.find(x => x.id === id);
