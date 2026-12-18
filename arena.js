@@ -29,3 +29,36 @@ function recordResult(id, win, pts = 100) {
   }
   saveState();
 }
+function aiComment(win) {
+  const p = {
+    easy: win ? ['Ой, ти переміг! 😅', 'Крутий хід!'] : ['Ура, мені пощастило! 🎉', 'Спробуй ще!'],
+    medium: win ? ['Гарна гра, визнаю поразку.', 'Непогано зіграно!'] : ['Мій розрахунок був точним.', 'Я попереду.'],
+    hard: win ? ['Неймовірно... Ти обійшов алгоритм! 🤖'] : ['Алгоритм не помиляється 😎', 'Профі не здається!']
+  }[STATE.aiLevel || 'medium'];
+  return p[Math.floor(Math.random() * p.length)];
+}
+
+function setRes(txt, win) {
+  document.getElementById('resBox').innerHTML = `<p style="margin-top:12px">${txt}</p><small style="opacity:0.8">AI: «${aiComment(win)}»</small>`;
+}
+
+function launchGame(id) {
+  const g = GAMES.find(x => x.id === id);
+  const stage = document.getElementById('gameStage');
+  stage.className = 'game-arena ' + g.theme;
+  showScreen('play');
+
+  if (id === 'lastround') return startLastRound(stage);
+  if (id === 'roulette') stage.innerHTML = `<h2>🎡 Неонова Рулетка</h2><div class="presets"><button onclick="playRoul('Червоний')">🔴 Червоний</button><button onclick="playRoul('Чорний')">⚫ Чорний</button></div><div id="resBox"></div>`;
+  if (id === 'coin') stage.innerHTML = `<h2>🪙 Неонова Монетка</h2><div class="presets"><button onclick="playCoin('Орел')">🦅 Орел</button><button onclick="playCoin('Решка')">👑 Решка</button></div><div id="resBox"></div>`;
+  if (id === 'dice') stage.innerHTML = `<h2>🎲 Кібер-Кубик</h2><button class="btn-neon" onclick="playDice()">Кинути кубик</button><div id="resBox"></div>`;
+  if (id === 'wheel') stage.innerHTML = `<h2>🎯 Колесо Фортуни</h2><button class="btn-neon" onclick="playWheel()">Крутити колесо</button><div id="resBox"></div>`;
+  if (id === 'boxes') stage.innerHTML = `<h2>🎁 Таємничі коробки</h2><div class="presets"><button onclick="playBox()">📦 #1</button><button onclick="playBox()">📦 #2</button><button onclick="playBox()">📦 #3</button></div><div id="resBox"></div>`;
+  if (id === 'guess') stage.innerHTML = `<h2>🔢 Вгадай число (1–5)</h2><div class="presets">${[1,2,3,4,5].map(n=>`<button onclick="playGuess(${n})">${n}</button>`).join('')}</div><div id="resBox"></div>`;
+  if (id === 'rps') stage.innerHTML = `<h2>✂️ КНП</h2><div class="presets"><button onclick="playRPS('🪨')">🪨</button><button onclick="playRPS('✂️')">✂️</button><button onclick="playRPS('📄')">📄</button></div><div id="resBox"></div>`;
+  if (id === 'hilow') { window.curHi = Math.floor(Math.random()*9)+1; stage.innerHTML = `<h2>📈 Вище чи нижче</h2><p>Число: <b id="hiNum">${window.curHi}</b> (1–10)</p><div class="presets"><button onclick="playHiLow(true)">⬆️ Вище</button><button onclick="playHiLow(false)">⬇️ Нижче</button></div><div id="resBox"></div>`; }
+  if (id === 'ball') stage.innerHTML = `<h2>🔮 Магічна куля</h2><button class="btn-neon" onclick="playBall()">Запитати долю</button><div id="resBox"></div>`;
+  if (id === 'twodice') stage.innerHTML = `<h2>🎲🎲 Два кубики</h2><button class="btn-neon" onclick="playTwoDice()">Кинути пару</button><div id="resBox"></div>`;
+  if (id === 'color') stage.innerHTML = `<h2>🎨 Вибір кольору</h2><div class="presets"><button onclick="playColor('Синій')">🔵 Синій</button><button onclick="playColor('Рожевий')">🌸 Рожевий</button><button onclick="playColor('Зелений')">🟢 Зелений</button></div><div id="resBox"></div>`;
+  if (id === 'reaction') stage.innerHTML = `<h2>⏱️ Реакція</h2><button id="reactBtn" class="btn-neon" onclick="startReact()">Старт</button><div id="resBox"></div>`;
+                 }
