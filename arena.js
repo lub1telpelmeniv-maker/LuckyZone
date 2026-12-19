@@ -82,6 +82,18 @@ function launchGame(id) {
   if (id === 'coin') stage.innerHTML = `<h2>🪙 3D Монетка</h2><div id="coinDisc" class="coin-3d">🦅</div><div class="presets"><button onclick="playCoin('Орел')">🦅 Орел</button><button onclick="playCoin('Решка')">👑 Решка</button></div><div id="resBox"></div>`;
   if (id === 'dice') stage.innerHTML = `<h2>🎲 Кібер-Кубик</h2><div id="diceBox" class="dice-box">🎲</div><button class="btn-neon" onclick="playDice()">Кинути кубик</button><div id="resBox"></div>`;
   if (id === 'wheel') stage.innerHTML = `<h2>🎯 Колесо Фортуни</h2><div class="wheel-wrap"><div class="wheel-pointer"></div><div id="wheelDisc" class="whwindow.spinDeg = 0;
+  if (id === 'boxes') stage.innerHTML = `<h2>🎁 Таємничі коробки</h2><div class="presets"><button onclick="playBox()">📦 #1</button><button onclick="playBox()">📦 #2</button><button onclick="playBox()">📦 #3</button></div><div id="resBox"></div>`;
+  if (id === 'guess') stage.innerHTML = `<h2>🔢 Вгадай число (1–5)</h2><div class="presets">${new Array(1,2,3,4,5).map(n=>`<button onclick="playGuess(${n})">${n}</button>`).join('')}</div><div id="resBox"></div>`;
+  if (id === 'rps') stage.innerHTML = `<h2>✂️ КНП</h2><div class="presets"><button onclick="playRPS('🪨')">🪨</button><button onclick="playRPS('✂️')">✂️</button><button onclick="playRPS('📄')">📄</button></div><div id="resBox"></div>`;
+  if (id === 'hilow') { window.curHi = Math.floor(Math.random()*9)+1; stage.innerHTML = `<h2>📈 Вище чи нижче</h2><p>Число: <b id="hiNum">${window.curHi}</b> (1–10)</p><div class="presets"><button onclick="playHiLow(true)">⬆️ Вище</button><button onclick="playHiLow(false)">⬇️ Нижче</button></div><div id="resBox"></div>`; }
+  if (id === 'ball') stage.innerHTML = `<h2>🔮 Магічна куля</h2><button class="btn-neon" onclick="playBall()">Запитати долю</button><div id="resBox"></div>`;
+  if (id === 'twodice') stage.innerHTML = `<h2>🎲🎲 Два кубики</h2><button class="btn-neon" onclick="playTwoDice()">Кинути пару</button><div id="resBox"></div>`;
+  if (id === 'color') stage.innerHTML = `<h2>🎨 Вибір кольору</h2><div class="presets"><button onclick="playColor('Синій')">🔵 Синій</button><button onclick="playColor('Рожевий')">🌸 Рожевий</button><button onclick="playColor('Зелений')">🟢 Зелений</button></div><div id="resBox"></div>`;
+  if (id === 'reaction') stage.innerHTML = `<h2>⏱️ Реакція</h2><button id="reactBtn" class="btn-neon" onclick="startReact()">Старт</button><div id="resBox"></div>`;
+  if (id !== 'lastround') stage.innerHTML = betBar + stage.innerHTML;
+}
+
+window.spinDeg = 0;
 function playRoul(c) {
   sfx.click(); const isRed = Math.random() < 0.48, r = isRed ? 'Червоний' : 'Чорний', w = c === r;
   window.spinDeg += 1440 + (isRed ? 15 : 45) - (window.spinDeg % 360);
