@@ -78,10 +78,11 @@ function launchGame(id) {
   
   
   if (id === 'lastround') return startLastRound(stage);
-  if (id === 'roulette') stage.innerHTML = `<h2>🎡 Неонова Рулетка</h2><div class="presets"><button onclick="playRoul('Червоний')">🔴 Червоний</button><button onclick="playRoul('Чорний')">⚫ Чорний</button></div><div id="resBox"></div>`;
-  if (id === 'coin') stage.innerHTML = `<h2>🪙 Неонова Монетка</h2><div class="presets"><button onclick="playCoin('Орел')">🦅 Орел</button><button onclick="playCoin('Решка')">👑 Решка</button></div><div id="resBox"></div>`;
-  if (id === 'dice') stage.innerHTML = `<h2>🎲 Кібер-Кубик</h2><button class="btn-neon" onclick="playDice()">Кинути кубик</button><div id="resBox"></div>`;
-  if (id === 'wheel') stage.innerHTML = `<h2>🎯 Колесо Фортуни</h2><button class="btn-neon" onclick="playWheel()">Крутити колесо</button><div id="resBox"></div>`;
+  if (id === 'roulette') stage.innerHTML = `<h2>🎡 Неонова Рулетка</h2><div class="wheel-wrap"><div class="wheel-pointer"></div><div id="roulDisc" class="wheel-disc roul-bg"></div></div><div class="presets"><button onclick="playRoul('Червоний')">🔴 Червоний</button><button onclick="playRoul('Чорний')">⚫ Чорний</button></div><div id="resBox"></div>`;
+  if (id === 'coin') stage.innerHTML = `<h2>🪙 3D Монетка</h2><div id="coinDisc" class="coin-3d">🦅</div><div class="presets"><button onclick="playCoin('Орел')">🦅 Орел</button><button onclick="playCoin('Решка')">👑 Решка</button></div><div id="resBox"></div>`;
+  if (id === 'dice') stage.innerHTML = `<h2>🎲 Кібер-Кубик</h2><div id="diceBox" class="dice-box">🎲</div><button class="btn-neon" onclick="playDice()">Кинути кубик</button><div id="resBox"></div>`;
+  if (id === 'wheel') stage.innerHTML = `<h2>🎯 Колесо Фортуни</h2><div class="wheel-wrap"><div class="wheel-pointer"></div><div id="wheelDisc" class="wheel-disc fortune-bg">💎</div></div><button class="btn-neon" onclick="playWheel()">Крутити колесо</button><div id="resBox"></div>`;
+
   if (id === 'boxes') stage.innerHTML = `<h2>🎁 Таємничі коробки</h2><div class="presets"><button onclick="playBox()">📦 #1</button><button onclick="playBox()">📦 #2</button><button onclick="playBox()">📦 #3</button></div><div id="resBox"></div>`;
   if (id === 'guess') stage.innerHTML = `<h2>🔢 Вгадай число (1–5)</h2><div class="presets">${[1,2,3,4,5].map(n=>`<button onclick="playGuess(${n})">${n}</button>`).join('')}</div><div id="resBox"></div>`;
   if (id === 'rps') stage.innerHTML = `<h2>✂️ КНП</h2><div class="presets"><button onclick="playRPS('🪨')">🪨</button><button onclick="playRPS('✂️')">✂️</button><button onclick="playRPS('📄')">📄</button></div><div id="resBox"></div>`;
